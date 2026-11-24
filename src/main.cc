@@ -101,7 +101,8 @@ int main() {
     }
 
     // 2. Announce ourselves
-    uint32_t surface_id = static_cast<uint32_t>(getpid()) & 0xFFFF;
+    uint32_t surface_id = static_cast<uint32_t>(getpid());
+    if (surface_id == 998 || surface_id == 999) surface_id += 0x100000;   // the shell's: refused (as xkit does)
     RenderMessage hello{};
     hello.surface_id_ = surface_id;
     hello.status_     = RenderMessageStatus::SurfaceCreated;
