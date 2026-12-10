@@ -17,6 +17,7 @@
 #include <GLES2/gl2.h>
 #include <chrono>
 #include <cmath>
+#include <cstdlib>
 #include <cstring>
 #include <iostream>
 #include <memory>
@@ -93,7 +94,10 @@ int main() {
     using namespace fbx::shared;
 
     // 1. Connect to compositor
-    auto sock = std::make_shared<xserver::IpcSocket>("/tmp/freebsdx.sock");
+    // $XBUS_SOCKET, as xkit's apps take it: a headless run's demo opens there, not on
+    // the desktop.
+    const char* path = std::getenv("XBUS_SOCKET");
+    auto sock = std::make_shared<xserver::IpcSocket>(path && *path ? path : "/tmp/freebsdx.sock");
     for (int i = 0; i < 50; ++i) {
         if (sock->connect()) break;
         if (i == 49) { std::cerr << "[GpuDemo] Cannot connect to xserver\n"; return 1; }
