@@ -151,7 +151,6 @@ int main() {
     // 6. Render loop ~60 FPS
     constexpr auto kFrameBudget = std::chrono::microseconds(16667);
     float t = 0.0f;
-    int ipc_fd = sock->fd();
 
     while (true) {
         auto t0 = std::chrono::steady_clock::now();
@@ -169,7 +168,7 @@ int main() {
         glDisableVertexAttribArray(0);
         glBindBuffer(GL_ARRAY_BUFFER, 0);
 
-        if (!gpu->endFrame(ipc_fd)) break;
+        if (!gpu->endFrame(*sock)) break;
 
         t += 1.0f / 60.0f;
 
